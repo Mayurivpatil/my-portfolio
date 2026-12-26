@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vanilla-custard-50: #f8f9eb;
+  --color-vanilla-custard-100: #f1f3d8;
+  --color-vanilla-custard-200: #e4e8b0;
+  --color-vanilla-custard-300: #d6dc89;
+  --color-vanilla-custard-400: #c9d062;
+  --color-vanilla-custard-500: #bbc43b;
+  --color-vanilla-custard-600: #969d2f;
+  --color-vanilla-custard-700: #707623;
+  --color-vanilla-custard-800: #4b4f17;
+  --color-vanilla-custard-900: #25270c;
+  --color-vanilla-custard-950: #1a1b08;
+  --color-dry-sage-50: #f4f5f0;
+  --color-dry-sage-100: #e9eae1;
+  --color-dry-sage-200: #d3d6c2;
+  --color-dry-sage-300: #bdc1a4;
+  --color-dry-sage-400: #a7ac86;
+  --color-dry-sage-500: #919867;
+  --color-dry-sage-600: #747953;
+  --color-dry-sage-700: #575b3e;
+  --color-dry-sage-800: #3a3d29;
+  --color-dry-sage-900: #1d1e15;
+  --color-dry-sage-950: #14150e;
+  --color-cream-50: #f9faea;
+  --color-cream-100: #f3f5d6;
+  --color-cream-200: #e8ebad;
+  --color-cream-300: #dce184;
+  --color-cream-400: #d1d75b;
+  --color-cream-500: #c5cd32;
+  --color-cream-600: #9ea428;
+  --color-cream-700: #767b1e;
+  --color-cream-800: #4f5214;
+  --color-cream-900: #27290a;
+  --color-cream-950: #1c1d07;
+  --color-baltic-blue-50: #e6f8fe;
+  --color-baltic-blue-100: #cdf2fe;
+  --color-baltic-blue-200: #9ce4fc;
+  --color-baltic-blue-300: #6ad7fb;
+  --color-baltic-blue-400: #38c9fa;
+  --color-baltic-blue-500: #06bcf9;
+  --color-baltic-blue-600: #0596c7;
+  --color-baltic-blue-700: #047195;
+  --color-baltic-blue-800: #034b63;
+  --color-baltic-blue-900: #012632;
+  --color-baltic-blue-950: #011a23;
+}
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--color-cream-50);
+  background: var(--color-dry-sage-950);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; min-width: 0; min-height: 100vh; }
+* { box-sizing: border-box; }
+button, a { -webkit-tap-highlight-color: transparent; }
+::selection { background: rgba(6, 188, 249, .3); color: var(--color-cream-50); }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-dry-sage-950); }
+::-webkit-scrollbar-thumb { background: var(--color-dry-sage-700); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-baltic-blue-400); }
+
+.project-title {
+  color: var(--color-baltic-blue-300);
+  transition: color 180ms ease;
+}
+
+.group:hover .project-title {
+  color: var(--color-baltic-blue-200);
+}
+
+.skills-marquee {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.skills-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: skills-marquee-scroll 52s linear infinite;
+}
+
+.skills-marquee-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.75rem;
+  padding-right: 0.75rem;
+  margin: 0;
+  list-style: none;
+}
+
+.skills-marquee:hover .skills-marquee-track,
+.skills-marquee:focus-within .skills-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes skills-marquee-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-marquee {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-baltic-blue-400) var(--color-dry-sage-950);
+  }
+
+  .skills-marquee-track {
+    animation: none;
+  }
+
+  .skills-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+}
