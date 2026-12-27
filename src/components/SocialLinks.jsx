@@ -7,8 +7,19 @@ export function LinkedInMark({ size = 19 }) {
 }
 
 export function SocialLink({ href, label, children }) {
-  return <a href={href} target="_blank" rel="noreferrer" aria-label={label} title={label} className="group relative grid h-11 w-11 place-items-center rounded-xl border border-dry-sage-700/60 text-dry-sage-300 transition hover:border-baltic-blue-400/50 hover:text-cream-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-baltic-blue-400">
-    {children}
-    <span role="tooltip" className="pointer-events-none absolute left-1/2 top-full z-10 mt-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-dry-sage-700/60 bg-dry-sage-900 px-2.5 py-1.5 text-xs text-cream-50 opacity-0 shadow-lg transition group-hover:opacity-100 group-focus-visible:opacity-100">{label}</span>
-  </a>
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={label}
+      title={label}
+      className="group relative grid h-11 w-11 place-items-center rounded-lg border border-border-color text-text-secondary transition-colors hover:border-accent-primary hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-accent-primary"
+    >
+      {children}
+      <span role="tooltip" className="pointer-events-none absolute left-1/2 top-full z-10 mt-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-border-color bg-bg-secondary px-2.5 py-1.5 text-xs text-text-primary opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+        {label}
+      </span>
+    </a>
+  )
 }

@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion'
 import About from './components/About'
 import Achievements from './components/Achievements'
 import Contact from './components/Contact'
@@ -9,5 +10,19 @@ import Projects from './components/Projects'
 import Skills from './components/Skills'
 
 export default function App() {
-  return <><Navbar /><main><Hero /><About /><Skills /><Projects /><Achievements /><Education /><Contact /></main><Footer /></>
+  return (
+    <MotionConfig reducedMotion="user">
+      <Navbar />
+      <main>
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Achievements />
+        <Education />
+        <Contact />
+      </main>
+      <Footer />
+    </MotionConfig>
+  )
 }

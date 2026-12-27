@@ -9,5 +9,34 @@ export default function Education() {
     ['Bachelor of Business Administration in Computer Application (BBA-CA)', 'K. K. Wagh Arts, Commerce, Science and Computer Science College, Nashik', '2022 – 2025'],
   ]
 
-  return <section id="education" className="border-t border-dry-sage-700/40 px-5 py-24 lg:px-8"><div className="mx-auto max-w-[900px]"><SectionHeading eyebrow="Academic journey" title="Education" /><div className="relative space-y-5 before:absolute before:left-[19px] before:top-6 before:h-[calc(100%-48px)] before:w-px before:bg-dry-sage-700/60">{edu.map(([degree, place, date]) => <motion.div {...reveal} key={degree} className="relative pl-14"><span className="absolute left-0 top-1 grid h-10 w-10 place-items-center rounded-full border border-baltic-blue-400/25 bg-dry-sage-900 text-baltic-blue-400"><GraduationCap size={18} /></span><div className="rounded-2xl border border-dry-sage-700/45 bg-dry-sage-900/70 p-6 transition-colors duration-200 hover:border-baltic-blue-400/35"><div className="flex flex-col justify-between gap-3 sm:flex-row"><div className="min-w-0"><h3 className="font-semibold">{degree}</h3><p className="mt-2 flex items-center gap-2 text-sm text-dry-sage-300"><MapPin size={14} /> {place}</p></div><span className="h-fit shrink-0 rounded-full border border-vanilla-custard-400/20 bg-vanilla-custard-500/10 px-3 py-1 text-xs text-cream-200">{date}</span></div></div></motion.div>)}</div></div></section>
+  return (
+    <section id="education" className="border-t border-border-color px-5 py-24 lg:px-8">
+      <div className="mx-auto max-w-225">
+        <SectionHeading eyebrow="Academic journey" title="Education" />
+        <div className="relative space-y-5 before:absolute before:left-4.75 before:top-6 before:h-[calc(100%-48px)] before:w-px before:bg-border-color">
+          {edu.map(([degree, place, date]) => (
+            <motion.div {...reveal} key={degree} className="relative pl-14">
+              <span className="absolute left-0 top-1 grid h-10 w-10 place-items-center rounded-xl border border-border-color bg-bg-primary text-accent-primary">
+                <GraduationCap size={18} />
+              </span>
+              <div className="rounded-2xl border border-border-color bg-bg-secondary p-5 transition-colors duration-200 hover:border-accent-primary/60 sm:p-6">
+                <div className="flex flex-col justify-between gap-3 sm:flex-row">
+                  <div className="min-w-0">
+                    <h3 className="font-semibold text-text-primary">{degree}</h3>
+                    <p className="mt-2 flex min-w-0 items-start gap-2 text-sm text-text-secondary">
+                      <MapPin size={14} className="mt-0.5 shrink-0" />
+                      <span className="wrap-break-word">{place}</span>
+                    </p>
+                  </div>
+                  <span className="h-fit shrink-0 rounded-lg border border-border-color bg-bg-primary px-3 py-1 text-xs text-text-secondary">
+                    {date}
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
 }

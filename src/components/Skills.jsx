@@ -33,7 +33,7 @@ function TechnologyPill({ technology }) {
   const FallbackIcon = technology.icon ? fallbackTechnologyIcons[technology.icon] : null
 
   return (
-    <li className="group flex h-28 w-36 shrink-0 flex-col items-center justify-center gap-2 rounded-2xl border border-dry-sage-700/45 bg-dry-sage-900 px-2 text-center text-sm font-semibold text-cream-50 transition duration-200 hover:border-baltic-blue-400/50 hover:bg-dry-sage-800/70 hover:shadow-[0_0_16px_rgba(6,188,249,.12)]">
+    <li className="skill-pill group flex h-28 w-36 shrink-0 flex-col items-center justify-center gap-2 rounded-2xl border border-border-color/45 bg-bg-secondary px-2 text-center text-sm font-semibold text-text-primary hover:border-accent-primary/50 hover:bg-border-color">
       <span className="grid h-11 w-11 shrink-0 place-items-center">
         {technology.logo ? (
           <span
@@ -52,7 +52,7 @@ function TechnologyPill({ technology }) {
             }}
           />
         ) : (
-          FallbackIcon && <FallbackIcon size={34} strokeWidth={1.8} className="text-baltic-blue-300 transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
+          FallbackIcon && <FallbackIcon size={34} strokeWidth={1.8} className="text-accent-primary transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
         )}
       </span>
       <span className="max-w-full whitespace-normal leading-4">{technology.name}</span>
@@ -70,18 +70,15 @@ export default function Skills() {
   )
 
   return (
-    <section id="skills" className="border-t border-dry-sage-700/40 bg-dry-sage-900/45 px-5 py-24 lg:px-8">
-      <div className="mx-auto max-w-[1180px]">
+    <section id="skills" className="border-t border-border-color bg-bg-secondary/25 px-5 py-24 lg:px-8">
+      <div className="mx-auto max-w-295">
         <SectionHeading
           eyebrow="My toolkit"
           title="Technical Skills"
           text="Technologies and tools I work with"
           marginBottom="mb-10"
         />
-        <motion.div
-          {...reveal}
-          className="skills-marquee-space w-full"
-        >
+        <motion.div {...reveal} className="skills-marquee-space w-full">
           <div className="skills-marquee h-32 w-full" role="region" aria-label="Scrolling technology skills" tabIndex={0}>
             <div className="skills-marquee-track">
               {renderSkills()}
