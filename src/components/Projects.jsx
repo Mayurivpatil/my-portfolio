@@ -74,10 +74,10 @@ export default function Projects() {
                     aria-expanded={isOpen}
                     aria-controls={detailsId}
                     onClick={() => setOpen(isOpen ? null : detailsId)}
-                    className="ml-auto inline-flex min-h-10 items-center gap-1 rounded-lg px-2 text-sm text-accent-primary transition-colors hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-accent-primary"
+                    className="group/details ml-auto inline-flex min-h-10 items-center gap-1 rounded-lg border border-transparent px-2 text-sm text-accent-primary transition-all duration-200 hover:border-accent-primary/30 hover:bg-accent-primary/5 hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-accent-primary"
                   >
                     {isOpen ? 'Hide Details' : 'View Details'}
-                    <ChevronDown size={15} className={`transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown size={15} className={`transition-transform duration-200 group-hover/details:translate-y-0.5 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
                 </div>
               </motion.article>

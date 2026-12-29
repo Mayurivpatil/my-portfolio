@@ -18,7 +18,7 @@ export default function Footer() {
       <footer className="border-t border-border-color px-5 py-8 lg:px-8">
         <div className="mx-auto flex max-w-295 flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
           <div>
-            <p className="font-bold text-text-primary">Mayuri Patil</p>
+            <p className="font-bold text-accent-primary">Mayuri Patil</p>
             <p className="mt-1 text-sm text-text-muted">Full Stack Developer</p>
           </div>
           <div className="flex gap-4">

@@ -22,7 +22,7 @@ export default function Education() {
               <div className="rounded-2xl border border-border-color bg-bg-secondary p-5 transition-colors duration-200 hover:border-accent-primary/60 sm:p-6">
                 <div className="flex flex-col justify-between gap-3 sm:flex-row">
                   <div className="min-w-0">
-                    <h3 className="font-semibold text-text-primary">{degree}</h3>
+                    <h3 className="font-semibold text-accent-primary">{degree}</h3>
                     <p className="mt-2 flex min-w-0 items-start gap-2 text-sm text-text-secondary">
                       <MapPin size={14} className="mt-0.5 shrink-0" />
                       <span className="wrap-break-word">{place}</span>

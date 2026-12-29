@@ -45,7 +45,7 @@ export default function Achievements() {
             >
               <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-accent-primary/20 bg-accent-primary/5 text-accent-primary"><Award size={18} /></div>
               <div className="min-w-0">
-                <p className="text-base font-bold leading-snug text-text-primary">{title}</p>
+                <p className="text-base font-bold leading-snug text-accent-primary">{title}</p>
                 <p className="mt-2 text-sm text-text-secondary">{org}</p>
                 <p className="mt-2 text-xs text-text-muted">{date}</p>
               </div>
