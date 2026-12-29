@@ -29,46 +29,49 @@ const technologyLogoColors = {
   'Visual Studio Code': '#007ACC',
 }
 
+const technologyBrandColors = {
+  blue: '#3B82F6',
+  yellow: '#F7DF1E',
+  orange: '#F97316',
+  cyan: '#06B6D4',
+  violet: '#8B5CF6',
+  green: '#22C55E',
+  slate: '#94A3B8',
+  fuchsia: '#D946EF',
+}
+
 function TechnologyPill({ technology }) {
   const FallbackIcon = technology.icon ? fallbackTechnologyIcons[technology.icon] : null
 
   return (
-    <li className="skill-pill group flex h-28 w-36 shrink-0 flex-col items-center justify-center gap-2 rounded-2xl border border-border-color/45 bg-bg-secondary px-2 text-center text-sm font-semibold text-text-primary hover:border-accent-primary/50 hover:bg-border-color">
-      <span className="grid h-11 w-11 shrink-0 place-items-center">
-        {technology.logo ? (
-          <span
-            aria-hidden="true"
-            className="h-9 w-9 bg-current transition-transform duration-200 group-hover:scale-110"
-            style={{
-              backgroundColor: technologyLogoColors[technology.name],
-              maskImage: `url("${technology.logo}")`,
-              maskPosition: 'center',
-              maskRepeat: 'no-repeat',
-              maskSize: 'contain',
-              WebkitMaskImage: `url("${technology.logo}")`,
-              WebkitMaskPosition: 'center',
-              WebkitMaskRepeat: 'no-repeat',
-              WebkitMaskSize: 'contain',
-            }}
-          />
-        ) : (
-          FallbackIcon && <FallbackIcon size={34} strokeWidth={1.8} className="text-accent-primary transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
-        )}
-      </span>
-      <span className="max-w-full whitespace-normal leading-4">{technology.name}</span>
+    <li
+      className="skill-pill flex min-h-10 max-w-full min-w-0 items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold leading-5 text-text-primary sm:text-sm"
+    >
+      {technology.logo ? (
+        <span
+          aria-hidden="true"
+          className="h-5 w-5 shrink-0 bg-current"
+          style={{
+            backgroundColor: technologyLogoColors[technology.name],
+            maskImage: `url("${technology.logo}")`,
+            maskPosition: 'center',
+            maskRepeat: 'no-repeat',
+            maskSize: 'contain',
+            WebkitMaskImage: `url("${technology.logo}")`,
+            WebkitMaskPosition: 'center',
+            WebkitMaskRepeat: 'no-repeat',
+            WebkitMaskSize: 'contain',
+          }}
+        />
+      ) : (
+        FallbackIcon && <FallbackIcon size={18} strokeWidth={1.8} style={{ color: technologyBrandColors[technology.brand] }} aria-hidden="true" />
+      )}
+      <span className="min-w-0">{technology.name}</span>
     </li>
   )
 }
 
 export default function Skills() {
-  const renderSkills = (isDuplicate = false) => (
-    <ul className="skills-marquee-group" aria-label={isDuplicate ? undefined : 'Technology skills'} aria-hidden={isDuplicate || undefined}>
-      {skills.map(technology => (
-        <TechnologyPill key={technology.name} technology={technology} />
-      ))}
-    </ul>
-  )
-
   return (
     <section id="skills" className="border-t border-border-color bg-bg-secondary/25 px-5 py-24 lg:px-8">
       <div className="mx-auto max-w-295">
@@ -78,14 +81,15 @@ export default function Skills() {
           text="Technologies and tools I work with"
           marginBottom="mb-10"
         />
-        <motion.div {...reveal} className="skills-marquee-space w-full">
-          <div className="skills-marquee h-32 w-full" role="region" aria-label="Scrolling technology skills" tabIndex={0}>
-            <div className="skills-marquee-track">
-              {renderSkills()}
-              {renderSkills(true)}
-            </div>
-          </div>
-        </motion.div>
+        <motion.ul
+          {...reveal}
+          className="flex flex-wrap justify-center gap-3 sm:gap-4"
+          aria-label="Technology skills"
+        >
+          {skills.map(technology => (
+            <TechnologyPill key={technology.name} technology={technology} />
+          ))}
+        </motion.ul>
       </div>
     </section>
   )

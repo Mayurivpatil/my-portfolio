@@ -94,11 +94,13 @@ select:-webkit-autofill {
 }
 
 .skill-pill {
-  transition: border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+  background-color: var(--bg-secondary);
+  border-color: var(--border-color);
+  transition: transform 200ms ease;
 }
 
 .skill-pill:hover {
-  box-shadow: 0 0 16px color-mix(in srgb, var(--accent-primary) 12%, transparent);
+  transform: translateY(-2px);
 }
 
 .project-title {
@@ -110,54 +112,8 @@ select:-webkit-autofill {
   color: var(--accent-hover);
 }
 
-.skills-marquee {
-  max-width: 100%;
-  overflow: hidden;
-}
-
-.skills-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: skills-marquee-scroll 52s linear infinite;
-}
-
-.skills-marquee-group {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 0.75rem;
-  padding-right: 0.75rem;
-  margin: 0;
-  list-style: none;
-}
-
-.skills-marquee:hover .skills-marquee-track,
-.skills-marquee:focus-within .skills-marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes skills-marquee-scroll {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .skills-marquee {
-    overflow-x: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--accent-primary) var(--bg-primary);
-  }
-
-  .skills-marquee-track {
-    animation: none;
-  }
-
-  .skills-marquee-group[aria-hidden="true"] {
-    display: none;
   }
 }

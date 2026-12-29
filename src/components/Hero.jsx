@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowDown, Download, Mail, Sparkles } from 'lucide-react'
+import { ArrowDown, Download, Mail } from 'lucide-react'
 import { GitHubMark, LinkedInMark, SocialLink } from './SocialLinks'
 
 export default function Hero() {
@@ -8,7 +8,7 @@ export default function Hero() {
   const [resumeAvailable, setResumeAvailable] = useState(false)
 
   useEffect(() => {
-    const words = ['React.js', 'Node.js', 'JavaScript', 'Full-Stack Apps']
+    const words = ['React.js', 'Node.js', 'JavaScript']
     let i = 0
     const timer = setInterval(() => { i = (i + 1) % words.length; setWord(words[i]) }, 2200)
     return () => clearInterval(timer)
@@ -40,7 +40,6 @@ export default function Hero() {
           className="flex w-full max-w-195 flex-col items-center text-center"
         >
           <p className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-accent-primary">
-            <Sparkles size={16} aria-hidden="true" />
             Open to learning and opportunities
           </p>
           <h1 className="wrap-break-word text-[clamp(2.65rem,7vw,5.25rem)] font-bold leading-[1.05] tracking-tight">
