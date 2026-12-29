@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
 import emailjs from '@emailjs/browser'
-import { GitHubMark, LinkedInMark } from './SocialLinks'
+import { motion } from 'framer-motion'
 import { Mail, Send } from 'lucide-react'
-import SectionHeading from './SectionHeading'
+import { useEffect, useRef, useState } from 'react'
 import { reveal } from '../utils/motion'
+import SectionHeading from './SectionHeading'
+import { GitHubMark, LinkedInMark } from './SocialLinks'
 
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -16,7 +16,7 @@ export default function Contact() {
 
     const timeoutId = setTimeout(() => {
       setSubmissionStatus(current => current?.type === 'success' ? null : current)
-    }, 10_000)
+    }, 5000)
 
     return () => clearTimeout(timeoutId)
   }, [submissionStatus])
