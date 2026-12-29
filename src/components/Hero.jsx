@@ -50,7 +50,8 @@ export default function Hero() {
           <p className="mt-5 max-w-2xl leading-7 text-text-secondary">
             I'm an MCA student passionate about building responsive and user-friendly web applications. I enjoy working with React.js, JavaScript, Node.js and modern web technologies to turn ideas into real-world applications.
           </p>
-          <p className="mt-7 min-h-6 text-sm text-text-secondary">
+          <p className="mt-7 inline-flex min-h-6 items-center gap-2 text-sm text-text-secondary">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent-primary" />
             Building with <span className="font-semibold text-accent-primary">{word}</span>
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
