@@ -5,7 +5,7 @@ export default function About() {
   return <section id="about" className="border-t border-border-color px-5 py-24 lg:px-8"><div className="mx-auto grid max-w-295 items-center gap-10 md:grid-cols-[minmax(0,.82fr)_minmax(0,1.18fr)] md:gap-12">
     <motion.figure {...reveal} className="group mx-auto w-full max-w-85 md:mx-0">
       <div className="about-profile-frame">
-        <img src="/assets/mayuri-profile.jpg" alt="Mayuri Patil - Full Stack Developer" loading="lazy" decoding="async" className="aspect-4/5 w-full rounded-[20px] object-cover object-[50%_32%] transition-transform duration-300 group-hover:scale-[1.015]" />
+        <img src="/assets/mayuri-profile.jpeg" alt="Mayuri Patil - Full Stack Developer" loading="lazy" decoding="async" className="aspect-4/5 w-full rounded-[20px] object-cover object-[50%_32%] transition-transform duration-300 group-hover:scale-[1.015]" />
       </div>
     </motion.figure>
     <div className="mx-auto w-full max-w-180">
